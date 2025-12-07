@@ -11,11 +11,11 @@ import java.time.Duration
 import java.nio.file.Files
 
 /**
- * Setup utility to scaffold a new Advent of Code day.
+ * Utility to Set up scaffold for a new Advent of Code day.
  *
  * Usage:
  *   kotlin -classpath build/libs/... SetupKt <dayNumber>
- * or via Gradle run configuration passing the day number as argument.
+ * or via Gradle run configuration passing the day number as an argument.
  */
 fun main(args: Array<String>) {
     if (args.isEmpty()) {
@@ -41,9 +41,9 @@ fun main(args: Array<String>) {
         srcDir.createDirectories()
     }
 
-    // Create Kotlin file if missing
+    // Create the Kotlin file, if missing
     if (!ktPath.exists()) {
-        val template = """
+        val template = $$"""
             fun main() {
                 fun part1(input: List<String>): Int {
                     return input.size
@@ -54,25 +54,25 @@ fun main(args: Array<String>) {
                 }
 
                 // Test Input
-                val testInput = readInput("${dayName}_test")
-                val part1Test = measureTimeMillis({ time, result -> println("Part1 Test (${'$'}time ms): ${'$'}result") }) {
+                val testInput = readInput("$${dayName}_test")
+                val part1Test = measureTimeMillis({ time, result -> println("Part1 Test ($time ms): $result") }) {
                     part1(testInput)
                 }
                 check(part1Test == 1)
             
-                val part2Test = measureTimeMillis({ time, result -> println("Part2 Test (${'$'}time ms): ${'$'}result") }) {
+                val part2Test = measureTimeMillis({ time, result -> println("Part2 Test ($time ms): $result") }) {
                     part2(testInput)
                 }
                 check(part2Test == 1)
             
                 // User Input
-                val input = readInput("${dayName}")
-                val part1 = measureTimeMillis({ time, result -> println("Part1 (${'$'}time ms): ${'$'}result") }) {
+                val input = readInput("$$dayName")
+                val part1 = measureTimeMillis({ time, result -> println("Part1 ($time ms): $result") }) {
                     part1(input)
                 }
                 check(part1 == 1)
             
-                val part2 = measureTimeMillis({ time, result -> println("Part2 (${'$'}time ms): ${'$'}result") }) {
+                val part2 = measureTimeMillis({ time, result -> println("Part2 ($time ms): $result") }) {
                     part2(input)
                 }
                 check(part2 == 1)
